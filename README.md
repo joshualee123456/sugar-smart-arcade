@@ -4,7 +4,7 @@
 
 **Volunteer Project (Diabetes Singapore)**
 
-An educational web app featuring 11 interactive mini-games, developed to make learning about diabetes fun, challenging and relevant to visitors of all ages.
+A reusable outreach platform featuring 11 educational mini-games, developed to make learning about diabetes fun, challenging and relevant to visitors of all ages.
 
 **[Play Sugar Smart Arcade](https://ds-games-theta.vercel.app/)**
 
@@ -130,7 +130,7 @@ Structured shared game navigation, scoring, question selection and feedback arou
 ## Results & Validation
 
 - Delivered Sugar Smart Arcade, publicly launched by Diabetes Singapore at its World Diabetes Day Festival 2026.
-- Provided a reusable outreach platform supporting English, Chinese, Malay and Tamil, with multiple difficulty levels and local monthly leaderboards.
+- Designed the platform for use at future outreach events, supporting English, Chinese, Malay and Tamil, with multiple difficulty levels and local monthly leaderboards.
 - Passed 120 automated tests covering game rules, scoring, question selection, puzzle solvability, localisation and shared functionality.
 
 ## Limitations & Next Steps
