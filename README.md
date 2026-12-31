@@ -1,3 +1,5 @@
+<img src="images/cover.png" alt="Sugar Smart Arcade. The arcade home page and game library, with gameplay from Word Splash, Map Quest and Jungle Climb and the mascot Nouri." width="100%">
+
 # Sugar Smart Arcade
 
 **Volunteer Project (Diabetes Singapore)**
