@@ -1,87 +1,90 @@
-<img src="images/cover.png" alt="Sugar Smart Arcade. Eleven touchscreen games that teach people about diabetes." width="100%">
-
 # Sugar Smart Arcade
 
-Eleven short games that teach people about diabetes, made for a touchscreen.
+**Volunteer Project (Diabetes Singapore)**
 
-### [Play it here](https://ds-games-theta.vercel.app/)
+An educational web app featuring 11 interactive mini-games, developed to make learning about diabetes fun, challenging and relevant to visitors of all ages.
+
+**[Play Sugar Smart Arcade](https://ds-games-theta.vercel.app/)**
 
 | | |
 |:--|:--|
-| **When** | October to November 2026 |
-| **For** | Diabetes Singapore |
-| **Team** | Two: Vivian Liem and me |
-| **My part** | I built eight of the games, improved the other three, and designed the scoring and the home screen |
-| **Built with** | React, JavaScript, SVG art, Web Audio |
-| **Code** | Private, in a repo we share |
+| **Period** | Oct 2026 – Nov 2026 |
+| **Role** | Game Developer |
+| **Team** | 2 members |
+| **Tech stack** | React, JavaScript, CSS, SVG, Web Audio API |
+| **Source code** | Private; the deployed arcade is publicly accessible |
 
-## In short
+## Problem Context
 
-Most health advice arrives as a poster or a leaflet, and it's easy to walk past both. A game asks you to do something.
+Diabetes Singapore wanted an interactive way to educate visitors at outreach events. The challenge was to move beyond conventional quizzes and make learning about diabetes as enjoyable as the games people choose to play in their free time, while catering to visitors of all ages.
 
-Each game here is short and teaches one thing: how much sugar is in a drink, what a healthy plate looks like, or how diabetes affects the body. They use local food, local places and local words, from siu dai to kai lan. Nouri the bear keeps you company.
+## Approach
 
-## The games
+Co-developed Sugar Smart Arcade from scratch in React, expanding an initial two-game concept into 11 educational mini-games. Analysed how popular casual games keep players coming back through simple mechanics, rewarding gameplay and a sense of achievement. Adapted these ideas to diabetes education with a Singaporean twist, creating games that are easy to learn but difficult to master.
 
-| Game | What you do | What you learn |
-|:--|:--|:--|
-| **Jungle Climb** | Guess a number. The closer you are, the higher Nouri climbs | Sugar in drinks, diabetes facts |
-| **Snack Attack!** | Catch the healthy food and let the treats fall | Better everyday choices |
-| **Plate It Right!** | Sort hawker food onto a plate | What a balanced meal looks like |
-| **Body Detective** | Tap where a symptom happens | How diabetes affects the body |
-| **Find the Four** | Sort 16 tiles into four hidden groups | Food, symptoms and kopi orders |
-| **Hawker Trail** | Draw one path past every stall | How to order a healthier drink or meal |
-| **Word Splash** | Type every related word you know in 90 seconds | Diabetes, food and exercise words |
-| **Nouri's Day Out** | Find a real place in Singapore from a photo | Health facts and local places |
-| **Map Quest** | Name hospitals, sport centres and polyclinics | Where to get help and stay active |
-| **Clue Quest** | Fill in the missing letters | Key words |
-| **Sugar Showdown** | Answer a quick quiz | The basics |
+Introduced varying difficulty levels to accommodate different ages and abilities, using mascot animations and sound effects to reward correct answers and monthly leaderboards to encourage competition and repeat play.
 
-It works in English, Chinese, Malay and Tamil.
+## The Games
+
+| Game | Game mechanics and educational focus |
+|:--|:--|
+| **Jungle Climb** | Estimate numerical answers about diabetes, health and Singapore; the closer the guess, the higher Nouri climbs. |
+| **Word Splash** | Recall as many terms related to diabetes, healthy food or physical activity as possible in 90 seconds, earning more points for harder-to-find answers. |
+| **Map Quest** | Identify hospitals, polyclinics and ActiveSG sports centres across Singapore in a timed map challenge. |
+| **Nouri's Day Out** | Identify local landmarks from photographs and estimate their locations on a map. |
+| **Body Detective** | Identify body parts associated with diabetes-related symptoms, complications and health knowledge. |
+| **Find the Four** | Group 16 tiles into four related categories, with increasingly challenging word associations. |
+| **Hawker Trail** | Solve a randomly generated path puzzle through a hawker centre, discovering health-related tips along the way. |
+| **Plate It Right!** | Sort familiar foods into the appropriate sections of My Healthy Plate. |
+| **Clue Quest** | Solve missing-letter challenges based on diabetes and healthy-living vocabulary. |
+| **Sugar Showdown** | Test diabetes knowledge through timed multiple-choice questions and explanations. |
+| **Snack Attack!** | Catch suitable snacks, make food swaps and maintain a scoring streak in an arcade-style challenge. |
 
 <table>
 <tr>
-<td width="50%"><img src="images/trail.jpg" alt="Hawker Trail, a path puzzle on a six by six grid"></td>
-<td width="50%"><img src="images/body.jpg" alt="Body Detective, asking where blurred vision happens"></td>
+<td width="50%"><img src="images/trail.jpg" alt="Hawker Trail path puzzle"><br><strong>Hawker Trail</strong></td>
+<td width="50%"><img src="images/body.jpg" alt="Body Detective interactive body map"><br><strong>Body Detective</strong></td>
 </tr>
 </table>
 
-## Decisions that shaped it
+## How It Works
 
-**Less maths, more curiosity.** Jungle Climb used to include sums from food labels. After playtesting, I swapped them for general knowledge questions, such as when insulin was discovered.
+### Designing rewarding gameplay
 
-**Close guesses should feel close.** An early scoring rule was harsh. You could be five years off on a question about history and get 29 points. I changed the curve so a near miss still feels good, while only an exact answer gets full marks.
+Recognised that an estimation game should reward knowledge without requiring an exact answer. Refined Jungle Climb's scoring curve after informal playtesting, giving players more credit for close estimates while preserving a distinct reward for exact answers. Replaced overly calculation-heavy questions with a more varied bank of general knowledge questions to encourage curiosity.
 
-<img src="images/scoring.png" alt="Scoring curve before and after. A guess five years off went from 29 points to 88." width="100%">
+For Word Splash, developed a tiered scoring system to reward more difficult terms and give players a sense of achievement when recalling less obvious answers. Accepted common aliases and spelling variations, and introduced spelling suggestions to ensure that minor typing errors do not unnecessarily disrupt gameplay.
 
-**Every puzzle has one answer.** Hawker Trail makes a new puzzle each time. I start from a finished path so it can always be solved. Then, on the harder levels, the game solves its own puzzle, finds any other way through and adds a wall to block it, until only one path is left.
+### Designing engaging and solvable puzzles
 
-**Never blame the player.** No character gets ill or changes shape when you make a mistake. In the plate game, a wrong guess gets a hint and another go.
+Developed Hawker Trail around a generated solution path, ensuring that each new grid contains at least one valid route. Difficulty increases through larger grids, more checkpoints and additional walls. Harder levels use a bounded search for alternative routes and attempt to block them without obstructing the intended solution.
 
-**Made for the next person in line.** At an event, people come and go. There are no accounts, and the screen resets itself when someone walks away. The monthly top ten stays on that device.
+Designed Find the Four with overlapping word associations to challenge players, rather than making every category immediately obvious. Automated checks verify that the intended groups form a complete solution.
 
-**Leave out what we can't back up.** The plate game skips potato and corn because the HealthHub guide we used doesn't say which group they belong to. Facts link to a source, mostly HealthHub, MOH and WHO.
+### Localising the player experience
 
-## What makes it different
+Used familiar Singaporean foods, places and expressions to make the games more relatable. Map Quest and Nouri's Day Out turn knowledge of local healthcare and recreational facilities into interactive challenges, while the food and vocabulary games draw on Singaporean eating habits and health terminology.
 
-Before building, we looked closely at games people already play every day, like Connections, Zip and GeoGuessr, and asked what makes them work. Then we rebuilt those ideas around diabetes and Singapore. In Find the Four, "kosong", "siu dai" and "gah dai" look like they belong with "teh", but you need them for a different group.
+Developed educational content using sources including HealthHub and MOH, incorporating explanations and references so players can learn from their answers. Consolidated questions, answers, scoring rules and supporting sources with my teammate into a 52-page content review document.
 
-## Who did what
+### Designing for outreach events
 
-Vivian started the project, built the first versions of Sugar Showdown, Snack Attack! and Clue Quest, and added the translations. I built the other eight, then added levels, scoring and new artwork across the set. We used AI coding tools along the way, and 120 automated tests check the rules, scoring and puzzles.
+Designed the interface for shared touchscreens, with simple controls, large interactive elements and clear feedback. The arcade does not require accounts and automatically returns to its home screen after inactivity, allowing the next visitor to start a new game. Monthly leaderboards in selected games are stored locally on the device.
 
-## Limits
+## My Contributions
 
-- The translations started as machine translations and should be checked by native speakers.
-- We tested in a browser. A long day on a real event screen is a different test.
+- Developed 8 of the 11 mini-games and collaborated with my teammate on refining the remaining games and creating a consistent player experience.
+- Designed scoring systems, difficulty levels, question rotation, visual feedback and touch-friendly interactions.
+- Refined gameplay through informal playtesting and feedback, and co-developed the content review materials for Diabetes Singapore.
 
-## Skills this shows
+## Results & Validation
 
-| Skill | Where |
-|:--|:--|
-| Design thinking | Playtest, notice what's dull, change it |
-| Algorithms | Making puzzles with exactly one answer |
-| Front-end building | Eleven games, one look, touch and keyboard |
-| Clear communication | Medical facts in words anyone can follow |
+- Delivered Sugar Smart Arcade, publicly launched by Diabetes Singapore at its World Diabetes Day Festival 2026.
+- Provided a reusable outreach platform supporting English, Chinese, Malay and Tamil, with multiple difficulty levels and local monthly leaderboards.
+- Passed 120 automated tests in the build verified on 28 Dec 2026, covering game rules, scoring, question selection, puzzle logic and other shared functionality.
 
-[Back to my profile](https://github.com/joshualee123456)
+## Limitations & Next Steps
+
+The arcade is intended for education rather than diagnosis or personalised medical advice. Educational content and translations require ongoing review. Leaderboards are device-specific, and the platform has no centralised player analytics, so the number of players, learning outcomes and long-term engagement have not been quantified. Further testing on actual event hardware and native-language review would strengthen future deployments.
+
+[Back to my portfolio](https://github.com/joshualee123456)
